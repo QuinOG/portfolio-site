@@ -1,129 +1,102 @@
-# Modern React Portfolio Template
+<div align="center">
 
-A modern, responsive portfolio template built with React, featuring smooth animations, contact form integration, and SEO optimization. Perfect for developers looking to showcase their work in a professional manner.
+# Portfolio Site (v1)
 
-![Portfolio Preview](public/og-image.jpg)
+**First version of Quinlan Davis's React portfolio with an interactive project card stack, resume modal, and EmailJS contact form.**
 
-## ✨ Features
+![React 19](https://img.shields.io/badge/React-19.0-149ECA?style=flat-square&logo=react&logoColor=white)
+![Create React App](https://img.shields.io/badge/CRA-5.0-09D3AC?style=flat-square&logo=create-react-app&logoColor=black)
+![EmailJS](https://img.shields.io/badge/Contact-EmailJS-F97316?style=flat-square)
 
-- **Modern React Architecture** - Built with React 19 and modern JavaScript
-- **Responsive Design** - Fully responsive layout for all device sizes
-- **Dynamic Projects Section** - Showcase your work with a filterable projects grid
-- **Contact Form Integration** - Working contact form using EmailJS
-- **SEO Optimized** - Includes meta tags, Open Graph, and Twitter Card support
-- **Performance Focused** - Optimized loading times and smooth animations
-- **Accessibility** - WCAG compliant with semantic HTML and ARIA labels
-- **Easy Customization** - Well-structured components and clear styling
+[What it includes](#what-it-includes) · [Local setup](#local-setup) · [Environment variables](#environment-variables) · [Project structure](#project-structure)
 
-## 🚀 Quick Start
+</div>
 
-1. Clone the repository:
+---
+
+<div align="center">
+  <img src="src/assets/portfolio.jpg" alt="Portfolio Site v1 preview" width="760" />
+</div>
+
+> [!NOTE]
+> This is the original Create React App version of my personal portfolio. Active updates live in the newer Vite version (`portfolio-sitev2`, hosted at [quin.dev](https://quin.dev)).
+
+## What it includes
+
+- **Single-page layout.** `src/App.jsx` renders a scroll progress indicator above the `Navbar`, `Hero`, `About`, `Projects`, `Contact`, and `Footer` sections.
+- **Interactive project stack.** `src/components/Projects.jsx` lets visitors drag or step through project cards, filter by `All`, `UI/UX Design`, or `Web Application`, open project detail modals, and view `public/2025Resume.pdf` in a modal.
+- **Validated contact form.** `src/components/Contact.jsx` validates fields with `react-hook-form` and `yup`, limits submissions to 3 per minute on the client, and sends messages through `@emailjs/browser`.
+- **SEO metadata.** `src/components/SEO.jsx` sets Open Graph tags, Twitter Cards, and Schema.org `Person` JSON-LD with `react-helmet`.
+- **Scroll animations.** `src/hooks/useIntersectionObserver.js` reveals sections as they enter the viewport.
+
+## Tech stack
+
+| Package | Role |
+| --- | --- |
+| React 19.0 and `react-scripts` 5.0.1 | UI components and Create React App build tooling. |
+| `@emailjs/browser` 4.4 | Client-side email delivery for the contact form. |
+| `react-hook-form` + `yup` | Form state management and schema validation. |
+| `react-helmet` 6.1 | Document head tags and structured data. |
+| `lucide-react` | Icon set. |
+
+## Local setup
+
+1. Clone the repository and install dependencies.
+
 ```bash
-git clone https://github.com/yourusername/portfolio-template.git
-```
-
-2. Install dependencies:
-```bash
-cd portfolio-template
+git clone https://github.com/QuinOG/portfolio-site.git
+cd portfolio-site
 npm install
 ```
 
-3. Create a `.env` file in the root directory and add your EmailJS credentials:
-```
-REACT_APP_EMAILJS_SERVICE_ID=your_service_id
-REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id
-REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+2. Copy `.env.example` to `.env` and add your EmailJS credentials.
+
+```bash
+cp .env.example .env
 ```
 
-4. Start the development server:
+3. Start the development server on `http://localhost:3000`.
+
 ```bash
 npm start
 ```
 
-## 📝 Customization
+### Scripts
 
-### Personal Information
-Edit the following files to add your personal information:
+| Command | Action |
+| --- | --- |
+| `npm start` | Starts the Create React App dev server (`:3000`). |
+| `npm run build` | Builds the production static bundle into `build/`. |
+| `npm test` | Launches the Jest test runner. |
 
-- `src/components/About.jsx` - Update your bio and skills
-- `src/components/Projects.jsx` - Add your projects
-- `src/components/Contact.jsx` - Update contact information
-- `public/index.html` - Update meta tags and title
-- `public/manifest.json` - Update app information
+## Environment variables
 
-### Styling
-- Main styles are in `src/index.css`
-- Component-specific styles are in `src/styles/components/`
-- Color schemes and variables can be modified in `src/styles/global.css`
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `REACT_APP_EMAILJS_SERVICE_ID` | For contact form | EmailJS service identifier. |
+| `REACT_APP_EMAILJS_TEMPLATE_ID` | For contact form | EmailJS email template identifier. |
+| `REACT_APP_EMAILJS_PUBLIC_KEY` | For contact form | EmailJS public API key. |
 
-### Projects
-Update the projects data in `src/components/Projects.jsx`:
-```javascript
-const projectsData = [
-  {
-    id: 1,
-    title: "Your Project",
-    category: "Category",
-    description: "Short description",
-    image: projectImage,
-    link: "https://github.com/yourusername",
-    tech: ["React", "Node.js", "MongoDB"],
-    fullDescription: "Detailed project description"
-  },
-  // Add more projects...
-];
+<details>
+<summary>Project structure</summary>
+
+```text
+portfolio-site/
+├── public/
+│   ├── 2025Resume.pdf         Resume PDF opened from the Projects section
+│   ├── avatar.jpg             Profile photo
+│   ├── index.html             HTML shell and metadata
+│   ├── manifest.json          Web app manifest
+│   ├── robots.txt             Crawler rules
+│   └── sitemap.xml            Site map
+├── src/
+│   ├── assets/                Project thumbnails (NetQuest, ebay, portfolio), avatars, and tech icons
+│   ├── components/            About, Contact, Footer, Hero, Navbar, Projects, SEO
+│   ├── hooks/                 useIntersectionObserver.js
+│   ├── styles/                global.css and per-component stylesheets
+│   ├── App.jsx                Main page layout
+│   └── index.jsx              React entry point
+└── .env.example               EmailJS environment template
 ```
 
-## 📧 Setting Up EmailJS
-
-1. Create an account at [EmailJS](https://www.emailjs.com/)
-2. Create a new email service
-3. Create an email template
-4. Copy your credentials to the `.env` file
-5. Update the contact form configuration in `src/components/Contact.jsx`
-
-## 🛠️ Built With
-
-- [React](https://reactjs.org/) - Frontend framework
-- [EmailJS](https://www.emailjs.com/) - Email service
-- [React Hook Form](https://react-hook-form.com/) - Form validation
-- [Yup](https://github.com/jquense/yup) - Schema validation
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## 🚀 Deployment
-
-Build the project for production:
-```bash
-npm run build
-```
-
-The build files will be in the `build` folder, ready to be deployed to your hosting service of choice (Netlify, Vercel, GitHub Pages, etc.).
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-Project Link: [https://github.com/QuinOG/portfolio-template](https://github.com/QuinOG/portfolio-template)
-
-## 🙏 Acknowledgments
-
-- [Create React App](https://create-react-app.dev/)
-- [React Icons](https://react-icons.github.io/react-icons/)
-- [Google Fonts](https://fonts.google.com/)
-
+</details>
