@@ -19,7 +19,7 @@
 </div>
 
 > [!NOTE]
-> This is the original Create React App version of my personal portfolio. Active updates live in the newer Vite version (`portfolio-sitev2`, hosted at [quin.dev](https://quin.dev)).
+> This repository contains the original Create React App version of my portfolio. The [current site](https://www.quinog.dev/) uses Vite and has a separate codebase.
 
 ## What it includes
 
